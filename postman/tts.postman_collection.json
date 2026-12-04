@@ -1,0 +1,13 @@
+{
+  "info": { "name": "Text-to-Speech API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000" }],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+    { "name": "Voices", "request": { "method": "GET", "url": "{{baseUrl}}/api/voices" } },
+    { "name": "Generate speech", "request": { "method": "POST", "url": "{{baseUrl}}/api/tts", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"text\":\"Hello, welcome to the Text-to-Speech application.\",\"language\":\"en-US\",\"voice\":\"en-US-JennyNeural\",\"speed\":1}" } } },
+    { "name": "Error - empty text (400)", "request": { "method": "POST", "url": "{{baseUrl}}/api/tts", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"text\":\"\",\"language\":\"en-US\",\"voice\":\"en-US-JennyNeural\"}" } } },
+    { "name": "Error - invalid language (400)", "request": { "method": "POST", "url": "{{baseUrl}}/api/tts", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"text\":\"Hi\",\"language\":\"xx-XX\",\"voice\":\"en-US-JennyNeural\"}" } } },
+    { "name": "Error - invalid voice (400, needs API key)", "request": { "method": "POST", "url": "{{baseUrl}}/api/tts", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"text\":\"Hi\",\"language\":\"en-US\",\"voice\":\"wrong-voice\"}" } } },
+    { "name": "Error - wrong content type (415)", "request": { "method": "POST", "url": "{{baseUrl}}/api/tts", "header": [{ "key": "Content-Type", "value": "text/plain" }], "body": { "mode": "raw", "raw": "hello" } } }
+  ]
+}
